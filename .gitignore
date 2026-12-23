@@ -9,3 +9,5 @@ __pycache__/
 data/*/
 *.log
 *.mp4
+!Folio-demo.mp4
+Folio-source.zip
