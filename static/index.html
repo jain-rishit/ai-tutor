@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — AI Tutor</title>
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 11v2m4-6v10m4-14v18m4-14v10m4-12v14m4-9v4"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9a2.8 2.8 0 1 1 4 2.6c-1 .5-1.3 1.1-1.3 2M12 17h.01"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><img src="/static/mark.svg" alt="" width="36" height="36">Folio<span>AI Tutor</span></div>
+    <div class="tools"><span class="mode"><i></i>Local mode</span>
+      <button id="helpBtn"><svg><use href="#help"/></svg>How it works</button>
+    </div>
+  </header>
+  <main id="landing">
+    <img class="art" src="/static/book.svg" alt="">
+    <h1>What are we <em>studying?</em></h1>
+    <p class="intro">Upload a chapter to get answers, diagrams and page references.</p>
+    <section class="panel" aria-label="Choose a chapter">
+      <input hidden id="file" type="file" accept="application/pdf,.pdf">
+      <div id="drop">
+        <span class="icon"><svg><use href="#upload"/></svg></span>
+        <h2 id="dropTitle">Drop your PDF here</h2>
+        <p id="limits">One chapter · Up to 20 MB</p>
+        <button class="primary" id="choose">Choose PDF</button>
+      </div>
+      <div class="divider">or try a sample</div>
+      <button id="sample" class="fileRow">
+        <span class="tile"><svg><use href="#sound"/></svg></span>
+        <span class="filename"><b>Sound</b><small>Science · Chapter 11 · 14 pages</small></span>
+        <span class="open">Open sample<svg><use href="#next"/></svg></span>
+      </button>
+      <p role="alert" id="error" hidden></p>
+    </section>
+    <p class="privacy"><svg><use href="#lock"/></svg> Your PDF stays on this device.</p>
+  </main>
+  <main id="study" hidden>
+    <section class="fileRow" aria-label="Current chapter">
+      <span class="tile"><svg><use href="#pdf"/></svg></span>
+      <span class="filename"><b id="docName"></b><small id="docStats"></small></span>
+      <button class="outline" id="change">Change PDF</button>
+    </section>
+    <div id="scroll">
+      <section id="start">
+        <img class="art" src="/static/book.svg" alt="">
+        <h1>Your chapter is <em>ready.</em></h1>
+        <p class="intro" id="hint"></p>
+        <div id="suggestions">
+          <button>How does a school bell produce sound?<svg><use href="#next"/></svg></button>
+          <button>How is the human voice produced?<svg><use href="#next"/></svg></button>
+          <button>What are compression and rarefaction?<svg><use href="#next"/></svg></button>
+        </div>
+      </section>
+      <div id="log" role="log" aria-label="Conversation" aria-live="polite"></div>
+    </div>
+    <form id="composer">
+      <textarea id="question" rows="1" minlength="2" maxlength="500" placeholder="Ask a question about your chapter…" aria-label="Your question" required disabled></textarea>
+      <button class="primary" id="send" aria-label="Send question" disabled><svg><use href="#next"/></svg></button>
+    </form>
+    <p class="footnote">Folio can make mistakes. Check the source passages.</p>
+  </main>
+  <dialog id="info" aria-label="How Folio works">
+    <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <h2>How Folio works</h2>
+    <h3>1. Choose a chapter</h3><p>Use a PDF with selectable text or try the Sound sample. Folio indexes the text in small passages on this computer.</p>
+    <h3>2. Ask a specific question</h3><p>Each question starts a fresh search. Include the topic in follow-ups. The local model gets the four closest passages.</p>
+    <h3>3. Check the evidence</h3><p>Expand the sources under a reply to read the retrieved text. For suitable Sound questions, you can also enlarge a matching diagram.</p>
+    <p class="note">Changing PDFs clears the conversation. The text index stays in the local data folder.</p>
+  </dialog>
+  <dialog id="lightbox" aria-label="Enlarged diagram">
+    <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <img id="fullImage" alt="">
+  </dialog>
+</body>
+</html>
